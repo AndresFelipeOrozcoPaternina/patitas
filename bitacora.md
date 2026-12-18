@@ -147,3 +147,25 @@ Cirugías suma 280.000 + 350.000 + 150.000 = 780.000; paquete correcto = 780.000
 
 Búsqueda, suma y rango: O(c+s) tiempo peor caso; pila O(h). El rango ocupa además O(r) por r resultados. La ruta usa O(h²) tiempo y asignaciones acumuladas por las copias al volver de una rama profunda; memoria viva O(h) además de la pila. El retorno temprano se prueba con una rama que lanza un error si se visita después de hallar el servicio.
 
+
+## MiniReto 11: recursión sobre nodos
+
+Caso base nodo null: tamaño/costo 0, búsqueda null, impresión sin salida. Reducción nodo.siguiente. Combinación: 1 + tamaño restante; costo + suma restante; retornar coincidencia o buscar siguiente; imprimir después de volver del siguiente. La impresión inversa deja un marco por nodo pendiente: la pila de llamadas sustituye una pila explícita, sin arreglos en el método.
+
+| Operación | Iterativa: tiempo / memoria auxiliar | Recursiva: tiempo / memoria auxiliar | Decisión oficial |
+| --- | --- | --- | --- |
+| Tamaño | O(1) / O(1) con contador; recorrido O(n) / O(1) | O(n) / O(n) | Contador mantenido al mutar |
+| Costo total | O(n) / O(1) | O(n) / O(n) | Recorrido iterativo |
+| Buscar | O(n) / O(1) | O(n) / O(n) peor caso | Iterativa con retorno temprano |
+| Imprimir inverso | O(n) / O(n) usando pila explícita; O(n²) / O(1) con recorridos repetidos | O(n) / O(n) | Recursiva didáctica para historiales cortos |
+
+No se usa la variante recursiva en reportes de producción por riesgo de desbordamiento. La profundidad máxima depende del entorno y del tamaño de cada marco. La lista grande se recorre iterativamente sin ese límite de pila.
+
+Medición real de 100.000 atenciones:
+
+```text
+Node v26.13.1 | nodos: 100000
+RangeError: Maximum call stack size exceeded
+Recorrido iterativo completado: 100000
+```
+
