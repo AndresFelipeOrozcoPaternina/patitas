@@ -10,3 +10,14 @@ cabeza -> [02/02: 85.000] -> [15/03: 40.000] -> [20/05: 150.000] -> null
 
 Dos recorridos while independientes imprimen las atenciones y suman $275.000, sin arreglos ni índices. Cada recorrido cuesta O(n) tiempo y O(1) memoria auxiliar.
 Al hacer cabeza.siguiente = null, el recorrido termina tras la primera atención. Los otros nodos siguen existiendo si alguien conserva referencias, pero dejan de ser alcanzables desde cabeza. No se pueden recuperar avanzando por esa cadena.
+
+## MiniReto 2: diseño previo de inserciones
+
+| Caso | Agregar al inicio | Agregar al final |
+| --- | --- | --- |
+| Vacía | cabeza = cola = nuevo -> null | cabeza = cola = nuevo -> null |
+| Un nodo A | cabeza -> nuevo -> A <- cola | cabeza -> A -> nuevo <- cola |
+| Varios A, B | cabeza -> nuevo -> A -> B <- cola | cabeza -> A -> B -> nuevo <- cola |
+
+En todos los casos aumenta tamanio. La cola siempre termina en null. Las inserciones, estaVacia y obtenerTamanio cuestan O(1). recorrer cuesta O(n) tiempo y O(1) memoria; aArreglo cuesta O(n) tiempo y O(n) memoria de salida.
+
