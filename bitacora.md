@@ -103,3 +103,15 @@ Traza: las pilas se escriben de base a tope; + agrega y − elimina.
 | agregar C | A B C | +A, +B, +C | vacía |
 | rehacer | A B C | +A, +B, +C | vacía |
 
+
+## MiniReto 8: v0.2 integrada
+
+Cada final de consulta registra una atención mediante Editor. Se asigna a Toby inicialmente a una mascota equivocada, se deshace y se vuelve a registrar correctamente. Quedan siete historiales con una atención cada uno. El aviso de sala vacía evita fallos y no crea atenciones. Los costos de esta demostración son $60.000 por atención (supuesto explícito: la tabla de turnos no trae precios).
+
+| Estructura | Principio | Uso | Operaciones principales |
+| --- | --- | --- | --- |
+| ListaEnlazada | Secuencial | Historial | Insertar extremos O(1), buscar/eliminar O(n) |
+| Cola | FIFO | Sala de espera por tipo | Encolar/desencolar O(1) |
+| Pila | LIFO | Acciones del editor | Apilar/desapilar O(1) |
+| Map | Índice por clave | Mascota a historial | Acceso O(1) esperado |
+

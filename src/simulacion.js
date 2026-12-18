@@ -30,5 +30,28 @@ function mostrarSimulacion(resultado) {
   for (const t of resultado.atendidos) console.log(t.mascota+' | llegada '+hora(t.horaLlegada)+' | inicio '+hora(t.inicio)+' | fin '+hora(t.fin)+' | espera '+t.espera+' min');
   for (const [tipo,promedio] of Object.entries(resultado.promedios)) console.log(tipo+': espera promedio '+promedio.toFixed(2)+' min');
 }
-if (require.main === module) mostrarSimulacion(simular());
-module.exports = {simular,mostrarSimulacion,turnos,hora};
+function simularIntegrada() {
+  const Editor = require('./Editor'); const editor = new Editor(); const correcciones = [];
+  let errorSimulado = false;
+  const resultado = simular(turnos,turno => {
+    const atencion = {fecha:'06/06',motivo:turno.motivo,veterinario:'Dra. Ríos',costo:60000,inicio:turno.inicio,fin:turno.fin};
+    if (!errorSimulado) {
+      editor.agregar('Mascota equivocada',atencion);
+      editor.deshacer();
+      correcciones.push('Atención de '+turno.mascota+' asignada por error: deshacer y registrar en la mascota correcta.');
+      errorSimulado = true;
+    }
+    editor.agregar(turno.mascota,atencion);
+  });
+  return {...resultado,editor,registro:editor.registro,correcciones};
+}
+function llamarConAviso(recepcion,imprimir = console.log) {
+  const turno = recepcion.llamarSiguiente(); if (turno === null) imprimir('Sala de espera vacía: no hay turnos pendientes.'); return turno;
+}
+if (require.main === module) {
+  const resultado = simularIntegrada(); mostrarSimulacion(resultado);
+  for (const mensaje of resultado.correcciones) console.log(mensaje);
+  require('./reporte').mostrarReporte(resultado.registro);
+  llamarConAviso(resultado.recepcion);
+}
+module.exports = {simular,mostrarSimulacion,simularIntegrada,llamarConAviso,turnos,hora};
