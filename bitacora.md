@@ -68,3 +68,20 @@ Cola desencolar: 2.181ms
 Array push: 4.146ms
 Array shift: 21.636s
 ```
+
+## MiniReto 6: cálculo manual previo (minutos desde medianoche)
+
+No se interrumpe una consulta iniciada. Se registran las llegadas de la misma hora antes de llamar al siguiente.
+
+| Mascota | Llegada | Inicio | Fin | Espera | Tipo |
+| --- | --- | --- | --- | --- | --- |
+| Toby | 08:00 | 08:00 | 08:20 | 0 | General |
+| Luna | 08:10 | 08:20 | 08:40 | 10 | Urgencia |
+| Kira | 08:25 | 08:40 | 09:00 | 15 | Urgencia |
+| Rocky | 09:00 | 09:00 | 09:20 | 0 | Urgencia |
+| Max | 08:05 | 09:20 | 09:40 | 75 | General |
+| Simón | 08:20 | 09:40 | 10:00 | 80 | General |
+| Nala | 08:40 | 10:00 | 10:20 | 80 | General |
+
+Promedios: urgencias 25/3 = 8,33 minutos; generales 235/4 = 58,75 minutos. Dos colas preservan FIFO dentro de cada tipo. Operaciones de Recepcion: O(1). La simulación salta entre eventos, incluyendo todas las llegadas hasta cada liberación. Coincidió con el cálculo manual; no hubo discrepancia que corregir.
+
