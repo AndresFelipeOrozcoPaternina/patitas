@@ -115,3 +115,26 @@ Cada final de consulta registra una atención mediante Editor. Se asigna a Toby 
 | Pila | LIFO | Acciones del editor | Apilar/desapilar O(1) |
 | Map | Índice por clave | Mascota a historial | Acceso O(1) esperado |
 
+
+## MiniReto 9: diseño recursivo previo del catálogo
+
+| Función | Caso base (sin hijos) | Reducción | Combinación |
+| --- | --- | --- | --- |
+| contarServicios | cantidad de servicios propios | cada subcategoría | sumar propios y resultados hijos |
+| listarCatalogo | imprimir categoría y servicios | cada hijo, nivel + 1 | concatenar líneas en preorden |
+| profundidad | 1 | profundidad de cada hijo | 1 + máximo, o 1 sin hijos |
+
+Se cuenta la raíz Patitas como nivel 1: original 3 niveles, extendido 4. La sangría usa '  '.repeat(nivel). Se conserva el catálogo original de 9 servicios; la extensión se demuestra sobre una copia para que las pruebas del reto 10 sigan teniendo cinco servicios en rango.
+
+Traza de contarServicios(Cirugías):
+
+```text
+Cirugías: propios=0
+  entrar Esterilización: propios=2, sin hijos => retorna 2
+  acumular Cirugías: 0+2=2
+  entrar Limpieza dental: propios=1, sin hijos => retorna 1
+  acumular Cirugías: 2+1=3 => retorna 3
+```
+
+Tiempo O(c+s) para c categorías y s servicios (listado incluye el costo de caracteres de salida); pila O(h), h profundidad. contarServicios y profundidad no guardan arreglos de resultados.
+
