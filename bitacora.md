@@ -33,3 +33,16 @@ Cola:   cabeza -> A -> B -> C <- cola => cabeza -> A -> B <- cola -> null
 
 buscar, insertarDespuesDe y eliminar cuestan O(n) en el peor caso y O(1) memoria auxiliar. Las condiciones reciben el dato. Inserción devuelve true o false; eliminación devuelve el dato o null. Para eliminar la cola hay que encontrar su predecesor: un nodo solo conoce al siguiente, por lo que se recorre desde cabeza. La cola nueva apunta a null.
 
+
+## MiniReto 4: v0.1
+
+Map indexa el nombre de cada mascota y cada valor es una ListaEnlazada. El reporte recorre los datos en su orden cronológico de carga. Totales verificados: Lola $275.000, Toby $265.000 y Mía $280.000. La última vacunación se acumula durante buscar (su retorno temprano se evita devolviendo false desde la condición).
+
+| Operación | Lista enlazada | Arreglo |
+| --- | --- | --- |
+| Agregar al final | O(1) con cola | O(1) amortizado |
+| Agregar al inicio | O(1) | O(n) |
+| Acceder a k | O(n), O(k) desde cabeza | O(1) |
+| Buscar | O(n) | O(n) |
+| Eliminar primera | O(1) | O(n) con shift |
+
