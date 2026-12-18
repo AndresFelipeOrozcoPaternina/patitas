@@ -85,3 +85,21 @@ No se interrumpe una consulta iniciada. Se registran las llegadas de la misma ho
 
 Promedios: urgencias 25/3 = 8,33 minutos; generales 235/4 = 58,75 minutos. Dos colas preservan FIFO dentro de cada tipo. Operaciones de Recepcion: O(1). La simulación salta entre eventos, incluyendo todas las llegadas hasta cada liberación. Coincidió con el cálculo manual; no hubo discrepancia que corregir.
 
+
+## MiniReto 7: pila y acciones reversibles
+
+Pila basada en nodos: apilar, desapilar, verTope, estaVacia y tamanio son O(1), sin realojamientos de arreglos. El editor conserva el nodo y sus vecinos para restaurar exactamente su posición. Se debe modificar el registro mediante el editor mientras existan acciones pendientes. Eliminar y deshacer un agregado son O(n); restaurar una eliminación es O(1). Acciones fallidas no cambian las pilas.
+
+Traza: las pilas se escriben de base a tope; + agrega y − elimina.
+
+| Paso | Historial | Deshacer | Rehacer |
+| --- | --- | --- | --- |
+| agregar A | A | +A | vacía |
+| agregar B | A B | +A, +B | vacía |
+| eliminar A | B | +A, +B, −A | vacía |
+| deshacer | A B | +A, +B | −A |
+| deshacer | A | +A | −A, +B |
+| rehacer | A B | +A, +B | −A |
+| agregar C | A B C | +A, +B, +C | vacía |
+| rehacer | A B C | +A, +B, +C | vacía |
+
