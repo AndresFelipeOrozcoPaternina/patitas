@@ -138,3 +138,12 @@ Cirugías: propios=0
 
 Tiempo O(c+s) para c categorías y s servicios (listado incluye el costo de caracteres de salida); pila O(h), h profundidad. contarServicios y profundidad no guardan arreglos de resultados.
 
+
+## MiniReto 10: búsquedas y paquetes
+
+buscarServicio y rutaDeServicio: caso base sin hijos y sin coincidencia => null; reducción a cada hijo; combinación con retorno temprano del primero encontrado. La ruta antepone el nombre de la categoría al resultado hijo. sumarPrecios: base suma propia, reducción a hijos, combinación por suma. precioPaquete descuenta una sola vez el total. serviciosEnRango: base servicios propios en intervalo inclusivo, reducción a hijos, combinación en un acumulador compartido. Categoría vacía devuelve null, [], o 0 según la operación.
+
+Cirugías suma 280.000 + 350.000 + 150.000 = 780.000; paquete correcto = 780.000 × 0,9 = $702.000. Si cada llamada descuenta, Esterilización devuelve 567.000 y Limpieza dental 135.000: Cirugías vuelve a descontar (567.000 + 135.000) × 0,9 = $631.800. Hay doble descuento a las hojas; si se parte de Patitas se aplicaría otra vez. Por eso la suma recursiva no aplica descuentos.
+
+Búsqueda, suma y rango: O(c+s) tiempo peor caso; pila O(h). El rango ocupa además O(r) por r resultados. La ruta usa O(h²) tiempo y asignaciones acumuladas por las copias al volver de una rama profunda; memoria viva O(h) además de la pila. El retorno temprano se prueba con una rama que lanza un error si se visita después de hallar el servicio.
+
