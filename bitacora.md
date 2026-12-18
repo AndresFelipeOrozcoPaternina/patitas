@@ -46,3 +46,25 @@ Map indexa el nombre de cada mascota y cada valor es una ListaEnlazada. El repor
 | Buscar | O(n) | O(n) |
 | Eliminar primera | O(1) | O(n) con shift |
 
+
+## MiniReto 5: cola FIFO
+
+```text
+Encolar Lola: frente = final -> Lola -> null
+Encolar Toby: frente -> Lola -> Toby <- final
+Encolar Mía:  frente -> Lola -> Toby -> Mía <- final
+Desencolar:   frente -> Toby -> Mía <- final (sale Lola)
+```
+
+Todas las operaciones de Cola son O(1) tiempo y O(1) memoria auxiliar por operación; almacenar n turnos ocupa O(n). Array.push es O(1) amortizado, shift es O(n) por desplazar los elementos. Vaciar n turnos cuesta O(n) con nodos y O(n²) con shift. La medición es orientativa y depende del motor y equipo; no demuestra por sí sola la complejidad.
+
+
+Medición real con console.time:
+
+```text
+Node v26.13.1 100.000 turnos
+Cola encolar: 18.275ms
+Cola desencolar: 2.181ms
+Array push: 4.146ms
+Array shift: 21.636s
+```
