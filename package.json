@@ -1,10 +1,15 @@
 {
   "name": "patitas-motor",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "private": true,
   "description": "Motor didáctico de una clínica veterinaria",
   "scripts": {
-    "test": "node pruebas/nodos.js"
+    "start": "node demo.js",
+    "test": "node pruebas/todo.js",
+    "simulacion": "node src/simulacion.js",
+    "reporte": "node src/reporte.js",
+    "benchmark": "node pruebas/comparacion-cola.js",
+    "desbordamiento": "node pruebas/desbordamiento.js"
   },
   "engines": {
     "node": ">=18"
